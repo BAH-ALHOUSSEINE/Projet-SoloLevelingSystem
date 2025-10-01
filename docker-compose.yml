@@ -1,0 +1,78 @@
+version: '3.8'
+services:
+  # Service pour le backend Node.js
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prod
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - JWT_SECRET=85f6dff7fdc315d106ddeefdeec9f5110cc229cbe3c644b5b0edf428e71fc2790550b9e6d54841b3cb47379251776d1054d673b646dcd8fc682b0c622394de54
+      - JWT_EXPIRES_IN=90
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - MONGO_URI=mongodb://mongodb:27017/sololevelingsystem_prod
+    depends_on:
+      - redis
+      - mongodb
+    networks:
+      - app-network
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    command: npm start
+
+  # Service Redis
+  redis:
+    image: "redis:latest"
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --save 20 1 --loglevel warning
+    networks:
+      - app-network
+
+# Service MongoDB
+  mongodb:
+    image: mongo:latest
+    container_name: prod-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - app-network
+    environment:
+      MONGO_INITDB_DATABASE: soloLevelingSystem_prod
+
+
+  nginx:
+    image: nginx:alpine
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+    volumes:
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+    container_name: nginx
+    environment:
+      - NODE_ENV=production
+
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+  mongo-data:

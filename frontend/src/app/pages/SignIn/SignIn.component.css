@@ -1,0 +1,111 @@
+.auth-page-container {
+    display: flex;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    background: #0C1B2A;
+  }
+  
+  .auth-panel {
+    background: rgba(12, 27, 42, 0.9);
+    border: 1px solid #ffffff;
+    padding: 2rem;
+    width: 350px;
+    box-shadow: 0 0 20px #ffffff;
+    border-radius: 4px;
+  }
+  
+  .auth-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .auth-title {
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin: 0 0 1rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  
+  .auth-nav {
+    display: flex;
+    gap: 1rem;
+  }
+  
+  .nav-btn {
+    background: none;
+    border: none;
+    color: #EEE;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+  .nav-btn.active {
+    color: #7AC3F0;
+    border-bottom: 2px solid #7AC3F0;
+  }
+  .nav-btn:hover {
+    color: #7AC3F0;
+  }
+  
+  .auth-body {
+    margin-bottom: 2rem;
+  }
+  .input-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .input-group label {
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    color: #ffffff;
+    text-transform: uppercase;
+  }
+  .input-group input {
+    background: #0C1B2A;
+    border: 1px solid #ffffff;
+    padding: 0.5rem;
+    color: #EEE;
+    border-radius: 2px;
+  }
+  .input-group input:focus {
+    box-shadow: 0 0 5px #ffffff;
+  }
+  
+  .action-btn {
+    width: 100%;
+    background: #ffffff;
+    border: none;
+    color: #0C1B2A;
+    font-weight: bold;
+    padding: 0.7rem 0;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 1rem;
+    border-radius: 2px;
+  }
+  .action-btn:hover {
+    background: #7AC3F0;
+  }
+  
+  .auth-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #CCC;
+  }
+  .auth-footer .link {
+    color: #7AC3F0;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .auth-footer .link:hover {
+    color: #5DA9E9;
+  }
+  

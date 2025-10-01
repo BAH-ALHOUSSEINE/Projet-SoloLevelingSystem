@@ -1,0 +1,204 @@
+<div class="status-container">
+  <div class="status-title">STATUS</div>
+  <div class="level-section">
+    <div class="level-info">
+      <div class="level-number" id="lvlValue">{{level}}</div>
+      <div>LEVEL</div>
+      <!--<button id="reset-button">Reset</button>-->
+    </div>
+    <div class="details">
+      <p>
+        <strong>Name:</strong>
+        <span class="detail-text" id="job-text">{{ username }}</span>
+        <input
+          type="text"
+          class="detail-input"
+          id="job-input"
+          placeholder="Enter name"
+          style="display: none"
+        />
+      </p>
+      <p>
+        <strong>Race:</strong>
+        <span class="detail-text" id="race-text">{{race}}</span>
+        <input
+          type="text"
+          class="detail-input"
+          id="race-input"
+          placeholder="Enter race"
+          style="display: none"
+        />
+      </p>
+      <p>
+        <strong>TITLE:</strong>
+        <span class="detail-text" id="title-text">{{title}}</span>
+        <input
+          type="text"
+          class="detail-input"
+          id="title-input"
+          placeholder="Enter title"
+          style="display: none"
+        />
+      </p>
+      <p>
+        <strong>Nationality:</strong>
+        <span class="detail-text" id="region-text">{{nationality}}</span>
+        <input
+          type="text"
+          class="detail-input"
+          id="region-input"
+          placeholder="Enter region"
+          style="display: none"
+        />
+      </p>
+      <p>
+        <strong>Location:</strong>
+        <span class="detail-text" id="location-text">{{location}}</span>
+        <input
+          type="text"
+          class="detail-input"
+          id="location-input"
+          placeholder="Enter location"
+          style="display: none"
+        />
+      </p>
+      <p>
+        <strong>Rank:</strong>
+        <span class="detail-textx" id="rank-text">{{rank}}</span>
+        <input
+          type="text"
+          class="detail-input"
+          id="rank-input"
+          placeholder="Enter rank"
+          readonly
+          style="display: none"
+        />
+      </p>
+    </div>
+  </div>
+
+  <div class="mid-section">
+    <div class="status-bars">
+      <div class="status-bar">
+        <span class="emoji"><i class="fa-solid fa-heart"> </i></span>
+        <span class="HP">HP&nbsp;</span>
+        <div class="bar">
+          <div class="fill" id="hp-fill" style="width: 100%"></div>
+        </div>
+        <span id="HPvalue">{{hp}}/100</span>
+      </div>
+      <div class="status-bar">
+        <span class="emoji"><i class="fa-solid fa-flask"></i></span>
+        <span class="MP">MP&nbsp;</span>
+        <div class="bar">
+          <div class="fill" id="mp-fill" style="width: 100%"></div>
+        </div>
+        <span id="MPvalue">{{mp}}/100</span>
+      </div>
+      <div class="status-bar">
+        <span class="emoji"
+          ><i class="fa-solid fa-bolt"></i></span>
+        <span class="STM">STM</span>
+        <div class="bar">
+          <div class="fill" id="stm-fill" style="width: 100%"></div>
+        </div>
+        <span id="STMvalue">{{stm}}/100</span>
+      </div>
+      <div class="status-bar">
+        <span class="emoji"><i class="fa-solid fa-star"></i></span>
+        <span>EXP</span>
+        <div class="bar">
+          <div class="fill" id="exp-fill" style="width: 100%"></div>
+        </div>
+        <span id="XPvalue">{{exp}}/100</span>
+      </div>
+    </div>
+    <div class="fatigue-section">
+      <div class="fatigue-ring">
+        <svg class="progress-ring" width="80" height="80">
+          <circle
+            class="progress-ring__circle"
+            id="fatringprogg"
+            stroke="#56ccf2"
+            stroke-width="8"
+            fill="transparent"
+            r="34"
+            cx="40"
+            cy="40"
+          />
+        </svg>
+        <div class="fatigue-label">
+          Fatigue: <span class="fatigue-value" id="Fatvalue">{{fatigue}}</span>%
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="attributes">
+    <div>
+      <i class="fas fa-dumbbell stat-icon"></i>
+      <span id="str">STR: {{str}}</span>
+    </div>
+    <div>
+      <i class="fas fa-heart stat-icon"></i>
+      <span id="vit">VIT:{{vit}}</span>
+    </div>
+    <div>
+      <i class="fas fa-running stat-icon"></i>
+      <span id="agi">AGI: {{agi}}</span>
+    </div>
+    <div>
+      <i class="fas fa-brain stat-icon"></i>
+      <span id="int">INT: {{int}}</span>
+    </div>
+    <div>
+      <i class="fas fa-eye stat-icon"></i>
+      <span id="per">PER: {{per}}</span>
+    </div>
+    <div>
+      <i class="fa-solid fa-yin-yang stat-icon"></i>
+      <span id="wis">WIS: {{wis}}</span>
+    </div>
+  </div>
+
+  <div class="quests">
+    <h2>[Active Quests]</h2>
+    <div class="quest">
+      <span>Grunt Work</span> <span class="status_done">Done</span>
+    </div>
+    <div class="quest" id="goToDailyQuests">
+      <span>[MAIN] Power</span>
+      <a (click)="goToDailyQuests()" class="status" id="status"
+        >Lv.1</a
+      >
+    </div>
+    <div class="quest">
+      <span>[SIDE] New World</span> <span class="status_danger">Lv.5</span>
+    </div>
+    <div class="quest">
+      <span>[MAIN] Learning Pathways</span>
+<span class="status dental-emoji">
+<a (click)="goToStudySession()" class="status-link">📖</a>
+</span>
+    </div>
+    <div class="quest">
+      <span>[MANAGE] Data</span>
+      <div class="button-container">
+      <button id="export-button" >⬇</button>
+      <button id="import-button" >⬆</button>
+      <input type="file" id="import-input" accept=".json" style="display: none;">
+  </div>
+  </div>
+  </div>
+</div>
+<div id="notification" class="notification hidden">
+  <p>Data imported successfully!</p>
+</div>
+<!-- Name Input Popup -->
+<div id="name-popup" class="popup hidden">
+<div class="popup-content">
+<h2>Reveal Your Name 📜</h2>
+<input type="text" id="name-input" placeholder="Speak your name, and the path shall be unveiled" />
+<button id="submit-name">Submit</button>
+</div>
+</div>

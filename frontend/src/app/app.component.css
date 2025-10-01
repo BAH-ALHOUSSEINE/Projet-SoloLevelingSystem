@@ -1,0 +1,89 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #0C1B2A;
+  color: #EEE;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.global-header {
+  display: flex;
+  align-items: center;
+  background: rgba(12, 27, 42, 0.9); 
+  border-bottom: 1px solid #ffffff;
+  box-shadow: 0 0 10px #ffffff;
+  padding: 0.5rem 1rem;
+}
+
+.site-title {
+  color: #ffffff;
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* The key: make header-actions push itself to the right using margin-left: auto */
+.header-actions {
+  margin-left: auto; 
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+
+.main-content {
+  min-height: calc(100vh - 120px);
+  padding: 2rem;
+  background: #0C1B2A; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.global-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #CCC;
+  padding: 1rem;
+  border-top: 1px solid #ffffff;
+  background: rgba(12, 27, 42, 0.9);
+  box-shadow: 0 0 10px #ffffff;
+}
+.icon-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  border: none;
+  color: #333;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.icon-btn.disconnect-btn:hover {
+  background-color: #ff4d4f;
+  color: #fff;
+}
+
+.icon-btn.disconnect-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.5);
+}
+
+.btn-label {
+  font-size: 14px;
+  font-weight: bold;
+}
+.profile-btn {
+  color: #28a745; 
+}
+.profile-btn:hover {
+  color: #218838;
+}

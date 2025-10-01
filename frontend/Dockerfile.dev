@@ -1,0 +1,18 @@
+# Utiliser une image Node.js LTS
+FROM node:18
+
+# Créer le dossier de l'application dans le conteneur
+WORKDIR /app
+
+# Copier les fichiers de package et installer les dépendances
+COPY package*.json ./
+RUN npm install
+
+# Copier tout le code dans le conteneur
+COPY . .
+
+# Exposer le port de développement Angular
+EXPOSE 4200
+
+# Lancer Angular CLI en mode développement avec live reload
+CMD ["npm", "run", "start"]

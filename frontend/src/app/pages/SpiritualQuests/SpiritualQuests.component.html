@@ -1,0 +1,35 @@
+<div class="quest-box">
+    <div class="quest-header">
+      <span>ⓘ QUEST INFO</span>
+    </div>
+    <div class="quest-details">
+      <p>[Daily Quest: Spiritual Training has arrived.]</p>
+    </div>
+  
+    <div class="goal-section">
+      <h2>GOAL</h2>
+      <div id="goal-items">
+        <div *ngFor="let exercise of exercises" class="exercise-item">
+          <p><strong>{{ exercise.name }}</strong></p>
+          <input
+            type="checkbox"
+              [checked]="exercise.etat"
+            
+            (change)="toggleExerciseSelection(exercise.name)"
+          />
+        </div>
+      </div>
+    </div>
+  
+  
+    <div class="warning-section">
+      <p>
+        WARNING: Failure to complete the daily quest will result in an appropriate
+        <span class="penalty">penalty</span>
+      </p>
+    </div>
+    <div class="complete-section">
+      <button (click)="onCompleteClick()" class="action-btn" > Terminé</button>
+    </div>
+  </div>
+  

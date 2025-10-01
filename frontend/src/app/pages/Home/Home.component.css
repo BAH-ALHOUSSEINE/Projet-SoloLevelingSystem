@@ -1,0 +1,54 @@
+body {
+    background: #0C1B2A;
+    color: #EEE;
+    font-family: 'Roboto Mono', monospace;
+  }
+  
+  .main-page-container {
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    background: #0C1B2A;
+  }
+  
+  .status-panel {
+    background: rgba(12, 27, 42, 0.9);
+    padding: 2rem;
+    border: 1px solid #ffffff;
+    box-shadow: 0 0 20px #ffffff;
+    border-radius: 4px;
+    width: 400px;
+    text-align: center;
+  }
+  
+  .status-panel h1 {
+    color: #ffffff;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+  }
+  
+  .status-panel p {
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+  }
+  
+  .action-btn {
+    width: 100%;
+    background: #ffffff;
+    border: none;
+    color: #0C1B2A;
+    font-weight: bold;
+    padding: 0.7rem 0;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+  
+  .action-btn:hover {
+    background: #7AC3F0;
+  }
+  

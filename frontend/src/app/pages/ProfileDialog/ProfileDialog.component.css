@@ -1,0 +1,26 @@
+/* General Dialog Styles */
+.mat-dialog-container {
+    background-color: #1b1f2b !important; /* Match the dark theme of your website */
+    color: #ffffff; /* White text for readability */
+    border-radius: 10px; /* Rounded corners for a polished look */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5); /* Subtle shadow */
+    padding: 20px;
+    font-family: 'Roboto Mono', monospace; /* Match typography if using monospace */
+  }
+  
+  /* Dialog Title */
+  h2 {
+    font-size: 1.5rem;
+    color: #e7e7e7; /* Light gray for titles */
+    text-align: center; /* Center the title */
+    margin-bottom: 20px;
+  }
+.formBody{
+  padding-left: 20px;
+}
+.actions {
+  display: flex;
+  justify-content: space-around; /* Space buttons apart */
+  margin-top: 20px; /* Add margin above buttons */
+  padding-bottom: 10px;;
+}

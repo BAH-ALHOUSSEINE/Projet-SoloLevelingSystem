@@ -1,0 +1,52 @@
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+:root {
+  @include mat.form-field-overrides((
+    filled-caret-color: #1b1f2b,
+    container-vertical-padding: 50px,
+  ));
+
+  @include mat.dialog-overrides((
+    container-color: #1b1f2b,
+    content-padding: 24px, // Add padding around content
+    container-max-width: 600px, // Restrict dialog width
+    container-min-width: 300px, // Ensure dialog is not too small
+    container-elevation-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5), // Subtle shadow
+  ));
+}
+
+/* Additional Custom Styling for Dialogs */
+.mat-dialog-container {
+  overflow: hidden !important; /* Remove scrollbar */
+  max-height: 90vh; /* Ensure the dialog fits within the viewport height */
+  max-width: 90vw; /* Ensure the dialog fits within the viewport width */
+  padding: 20px; /* Add extra padding */
+  border-radius: 10px; /* Rounded corners for the dialog */
+  font-family: 'Roboto Mono', monospace; /* Use a consistent font */
+  color: #ffffff; /* White text for readability */
+}
+
+/* Add Padding to Input Fields */
+.mat-form-field {
+  width: 100%; /* Full width for fields */
+  margin-bottom: 16px; /* Space between fields */
+  padding: 10px 0; /* Vertical padding */
+}
+
+
+
